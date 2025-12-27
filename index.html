@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotWax E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="navbar" class="hidden">
+        <div class="logo"> HotWax Store</div>
+        <div class="nav-buttons">
+            <button onclick="showShop()">Shop</button>
+            <button onclick="showCart()">Cart (<span id="cart-count">0</span>)</button>
+            <button onclick="logout()" class="btn-red">Logout</button>
+        </div>
+    </nav>
+
+    <div id="auth-section" class="container">
+        <div class="form-box">
+            <h2 id="form-title">Login</h2>
+            <form id="auth-form">
+                <input type="text" id="name" placeholder="Full Name" class="hidden">
+                <input type="email" id="email" placeholder="Email Address" required>
+                <input type="password" id="password" placeholder="Password (Min 6 chars)" required>
+                <input type="password" id="confirm-pass" placeholder="Confirm Password" class="hidden">
+                
+                <button type="submit" id="submit-btn">Login</button>
+            </form>
+            <p id="toggle-text">New User? <span onclick="toggleAuthMode()">Register Here</span></p>
+        </div>
+    </div>
+
+    <div id="shop-section" class="container hidden">
+        <div class="filters">
+            <input type="text" id="search-input" placeholder="Search products..." oninput="handleSearch()">
+            <select id="category-filter" onchange="handleFilter()">
+                <option value="all">All Categories</option>
+                </select>
+        </div>
+
+        <div id="loader" class="hidden">Loading Products...</div>
+
+        <div id="product-grid" class="grid">
+            </div>
+    </div>
+
+    <div id="cart-section" class="container hidden">
+        <h2>Your Shopping Cart</h2>
+        <div id="cart-items">
+            </div>
+        <div class="cart-total">
+            <h3>Total: $<span id="total-price">0.00</span></h3>
+            <button onclick="checkout()" class="btn-green">Checkout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
